@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Movie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e1a;
+            color: #e5e5e5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #0f111a 0%, #1a1f2e 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ffc107;
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-top: 10px;
+        }
+        
+        .form-container {
+            background: #141824;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #2a2f3f;
+        }
+        
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+            color: #8e8e9a;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0a0e1a;
+            border: 1px solid #2a2f3f;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ffc107;
+        }
+        
+        .checkbox-group {
+            margin: 20px 0;
+        }
+        
+        .checkbox-group label {
+            display: inline-block;
+            margin-left: 10px;
+            text-transform: none;
+        }
+        
+        input[type="checkbox"] {
+            width: auto;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .rating-input {
+            width: 100%;
+        }
+        
+        .rating-hint {
+            font-size: 12px;
+            color: #8e8e9a;
+            margin-top: 5px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button, .cancel {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        button {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        button:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+        
+        .cancel {
+            background: #2a2f3f;
+            color: white;
+        }
+        
+        .cancel:hover {
+            background: #3a4055;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="font-size: 48px;">✏️</div>
+            <h1>Edit Movie</h1>
+        </div>
+        
+        <div class="form-container">
+            <form action="/movies/<%= movie._id %>?_method=PUT" method="POST">
+                <label>Movie Title *</label>
+                <input type="text" name="title" value="<%= movie.title %>" required>
+                
+                <label>Year *</label>
+                <input type="number" name="year" value="<%= movie.year %>" required>
+                
+                <label>Genre *</label>
+                <select name="genre" required>
+                    <option value="Action" <%= movie.genre === 'Action' ? 'selected' : '' %>>Action</option>
+                    <option value="Comedy" <%= movie.genre === 'Comedy' ? 'selected' : '' %>>Comedy</option>
+                    <option value="Drama" <%= movie.genre === 'Drama' ? 'selected' : '' %>>Drama</option>
+                    <option value="Horror" <%= movie.genre === 'Horror' ? 'selected' : '' %>>Horror</option>
+                    <option value="Sci-Fi" <%= movie.genre === 'Sci-Fi' ? 'selected' : '' %>>Sci-Fi</option>
+                    <option value="Romance" <%= movie.genre === 'Romance' ? 'selected' : '' %>>Romance</option>
+                </select>
+                
+                <label>Rating (0-10)</label>
+                <input type="number" name="rating" step="0.1" value="<%= movie.rating %>" min="0" max="10" class="rating-input">
+                <div class="rating-hint">⭐ 0 = Terrible | 5 = Average | 10 = Masterpiece</div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" name="watched" id="watched" <%= movie.watched ? 'checked' : '' %>>
+                    <label for="watched">✓ I've watched this movie</label>
+                </div>
+                
+                <div class="buttons">
+                    <button type="submit">✏️ Update Movie</button>
+                    <a href="/" class="cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
